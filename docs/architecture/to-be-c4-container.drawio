@@ -1,0 +1,146 @@
+<mxfile host="app.diagrams.net" modified="2026-12-13T01:00:00.000Z" agent="cinemaabyss" version="22.1.0" type="device">
+  <diagram id="to-be-c4" name="C4 Container To-Be">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- Title -->
+        <mxCell id="title" value="C4 Container — Кинобездна To-Be" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontStyle=1;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="520" height="30" as="geometry"/>
+        </mxCell>
+
+        <!-- Person: User -->
+        <mxCell id="user" value="&lt;b&gt;Пользователь&lt;/b&gt;&lt;br&gt;[Person]&lt;br&gt;&lt;br&gt;Ноутбуки, смарт ТВ,&lt;br&gt;мобильные устройства" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#08427B;fontColor=#ffffff;strokeColor=#073B6A;align=center;verticalAlign=middle;arcSize=20;" vertex="1" parent="1">
+          <mxGeometry x="80" y="100" width="180" height="110" as="geometry"/>
+        </mxCell>
+
+        <!-- System boundary -->
+        <mxCell id="boundary" value="Система «Кинобездна»" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#666666;strokeWidth=2;dashed=1;verticalAlign=top;fontStyle=1;fontSize=14;align=left;spacingLeft=10;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="320" y="60" width="900" height="620" as="geometry"/>
+        </mxCell>
+
+        <!-- API Gateway -->
+        <mxCell id="gateway" value="&lt;b&gt;API Gateway (Proxy)&lt;/b&gt;&lt;br&gt;[Container: Go]&lt;br&gt;&lt;br&gt;Единая точка вызова.&lt;br&gt;Strangler Fig, feature flag,&lt;br&gt;процентная миграция трафика" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#23A2D9;fontColor=#ffffff;strokeColor=#0E7DAD;align=center;" vertex="1" parent="1">
+          <mxGeometry x="360" y="120" width="220" height="130" as="geometry"/>
+        </mxCell>
+
+        <!-- Movies Service -->
+        <mxCell id="movies" value="&lt;b&gt;Movies Service&lt;/b&gt;&lt;br&gt;[Container: Go]&lt;br&gt;&lt;br&gt;Домен метаданных:&lt;br&gt;каталог, жанры, рейтинги" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#23A2D9;fontColor=#ffffff;strokeColor=#0E7DAD;align=center;" vertex="1" parent="1">
+          <mxGeometry x="640" y="120" width="200" height="120" as="geometry"/>
+        </mxCell>
+
+        <!-- Monolith -->
+        <mxCell id="monolith" value="&lt;b&gt;Monolith&lt;/b&gt;&lt;br&gt;[Container: Go]&lt;br&gt;&lt;br&gt;Пользователи, платежи,&lt;br&gt;подписки, скидки&lt;br&gt;(пока не выделены)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#23A2D9;fontColor=#ffffff;strokeColor=#0E7DAD;align=center;" vertex="1" parent="1">
+          <mxGeometry x="880" y="120" width="200" height="130" as="geometry"/>
+        </mxCell>
+
+        <!-- Events Service -->
+        <mxCell id="events" value="&lt;b&gt;Events Service&lt;/b&gt;&lt;br&gt;[Container: Go]&lt;br&gt;&lt;br&gt;Producer / Consumer&lt;br&gt;доменных событий" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#23A2D9;fontColor=#ffffff;strokeColor=#0E7DAD;align=center;" vertex="1" parent="1">
+          <mxGeometry x="640" y="300" width="200" height="110" as="geometry"/>
+        </mxCell>
+
+        <!-- PostgreSQL -->
+        <mxCell id="postgres" value="&lt;b&gt;PostgreSQL&lt;/b&gt;&lt;br&gt;[Container: RDBMS]&lt;br&gt;&lt;br&gt;Хранение данных&lt;br&gt;монолита и сервисов" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#438DD5;fontColor=#ffffff;strokeColor=#2E6295;align=center;" vertex="1" parent="1">
+          <mxGeometry x="880" y="300" width="180" height="120" as="geometry"/>
+        </mxCell>
+
+        <!-- Kafka -->
+        <mxCell id="kafka" value="&lt;b&gt;Apache Kafka&lt;/b&gt;&lt;br&gt;[Container: Broker]&lt;br&gt;&lt;br&gt;Асинхронная интеграция&lt;br&gt;movie / user / payment events" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#23A2D9;fontColor=#ffffff;strokeColor=#0E7DAD;align=center;" vertex="1" parent="1">
+          <mxGeometry x="640" y="460" width="220" height="120" as="geometry"/>
+        </mxCell>
+
+        <!-- External: Payment -->
+        <mxCell id="pay" value="&lt;b&gt;Платёжная система&lt;/b&gt;&lt;br&gt;[External System]&lt;br&gt;&lt;br&gt;Внешний провайдер оплаты" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#999999;fontColor=#ffffff;strokeColor=#6F6F6F;align=center;" vertex="1" parent="1">
+          <mxGeometry x="1280" y="80" width="200" height="100" as="geometry"/>
+        </mxCell>
+
+        <!-- External: Recommendations -->
+        <mxCell id="rec" value="&lt;b&gt;Рекомендательная система&lt;/b&gt;&lt;br&gt;[External System]&lt;br&gt;&lt;br&gt;Подборки (RabbitMQ)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#999999;fontColor=#ffffff;strokeColor=#6F6F6F;align=center;" vertex="1" parent="1">
+          <mxGeometry x="1280" y="220" width="200" height="100" as="geometry"/>
+        </mxCell>
+
+        <!-- External: OTT -->
+        <mxCell id="ott" value="&lt;b&gt;Онлайн-кинотеатры&lt;/b&gt;&lt;br&gt;[External System]&lt;br&gt;&lt;br&gt;Источники контента" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#999999;fontColor=#ffffff;strokeColor=#6F6F6F;align=center;" vertex="1" parent="1">
+          <mxGeometry x="1280" y="360" width="200" height="100" as="geometry"/>
+        </mxCell>
+
+        <!-- External: S3 -->
+        <mxCell id="s3" value="&lt;b&gt;Object Storage (S3)&lt;/b&gt;&lt;br&gt;[External System]&lt;br&gt;&lt;br&gt;Хранение медиафайлов" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#999999;fontColor=#ffffff;strokeColor=#6F6F6F;align=center;" vertex="1" parent="1">
+          <mxGeometry x="1280" y="500" width="200" height="100" as="geometry"/>
+        </mxCell>
+
+        <!-- Relations -->
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;fontSize=11;" edge="1" parent="1" source="user" target="gateway">
+          <mxGeometry relative="1" as="geometry"/>
+          <mxCell id="e1l" value="HTTPS / REST" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;" vertex="1" connectable="0" parent="e1">
+            <mxGeometry x="-0.1" relative="1" as="geometry"/>
+          </mxCell>
+        </mxCell>
+
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1;fontSize=11;" edge="1" parent="1" source="gateway" target="movies">
+          <mxGeometry relative="1" as="geometry"/>
+          <mxCell id="e2l" value="/api/movies" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;" vertex="1" connectable="0" parent="e2">
+            <mxGeometry x="-0.1" relative="1" as="geometry"/>
+          </mxCell>
+        </mxCell>
+
+        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1;fontSize=11;" edge="1" parent="1" source="gateway" target="monolith">
+          <mxGeometry relative="1" as="geometry"/>
+          <mxCell id="e3l" value="users / payments / subscriptions" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;" vertex="1" connectable="0" parent="e3">
+            <mxGeometry x="-0.2" y="1" relative="1" as="geometry"/>
+          </mxCell>
+        </mxCell>
+
+        <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1;fontSize=11;" edge="1" parent="1" source="gateway" target="events">
+          <mxGeometry relative="1" as="geometry"/>
+          <mxCell id="e4l" value="/api/events" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;" vertex="1" connectable="0" parent="e4">
+            <mxGeometry x="-0.1" relative="1" as="geometry"/>
+          </mxCell>
+        </mxCell>
+
+        <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1;fontSize=11;" edge="1" parent="1" source="movies" target="postgres">
+          <mxGeometry relative="1" as="geometry"/>
+          <mxCell id="e5l" value="SQL" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;" vertex="1" connectable="0" parent="e5">
+            <mxGeometry x="-0.1" relative="1" as="geometry"/>
+          </mxCell>
+        </mxCell>
+
+        <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1;fontSize=11;" edge="1" parent="1" source="monolith" target="postgres">
+          <mxGeometry relative="1" as="geometry"/>
+          <mxCell id="e6l" value="SQL" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;" vertex="1" connectable="0" parent="e6">
+            <mxGeometry x="-0.1" relative="1" as="geometry"/>
+          </mxCell>
+        </mxCell>
+
+        <mxCell id="e7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;startArrow=block;startFill=1;strokeWidth=1;fontSize=11;" edge="1" parent="1" source="events" target="kafka">
+          <mxGeometry relative="1" as="geometry"/>
+          <mxCell id="e7l" value="Produce / Consume" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;" vertex="1" connectable="0" parent="e7">
+            <mxGeometry x="-0.1" relative="1" as="geometry"/>
+          </mxCell>
+        </mxCell>
+
+        <mxCell id="e8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;startArrow=block;startFill=1;strokeWidth=1;dashed=1;fontSize=11;" edge="1" parent="1" source="monolith" target="pay">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;startArrow=block;startFill=1;strokeWidth=1;dashed=1;fontSize=11;" edge="1" parent="1" source="monolith" target="rec">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1;dashed=1;fontSize=11;" edge="1" parent="1" source="monolith" target="ott">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1;dashed=1;fontSize=11;" edge="1" parent="1" source="monolith" target="s3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Legend -->
+        <mxCell id="legend" value="&lt;b&gt;Легенда C4&lt;/b&gt;&lt;br&gt;Синий — контейнер внутри системы&lt;br&gt;Тёмно-синий — Person&lt;br&gt;Серый — внешняя система&lt;br&gt;Сплошные стрелки — синхронный REST/SQL&lt;br&gt;Пунктир — интеграции с внешними системами" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;align=left;spacingLeft=10;fontSize=11;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="40" y="720" width="360" height="120" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

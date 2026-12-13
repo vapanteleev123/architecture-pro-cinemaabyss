@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>CinemaAbyss Postman / Newman</title>
+  <style>
+    body { font-family: Segoe UI, sans-serif; background: #0f172a; color: #e2e8f0; margin: 0; padding: 32px; }
+    h1 { margin: 0 0 8px; font-size: 28px; }
+    .ok { color: #4ade80; }
+    .card { background: #1e293b; border-radius: 12px; padding: 20px; margin-top: 16px; }
+    table { width: 100%; border-collapse: collapse; }
+    td, th { text-align: left; padding: 8px 12px; border-bottom: 1px solid #334155; }
+    .badge { display: inline-block; background: #14532d; color: #86efac; padding: 4px 10px; border-radius: 999px; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <h1>CinemaAbyss API Tests</h1>
+  <p>Newman run · docker environment · все сервисы через Docker network</p>
+  <span class="badge">42 / 42 assertions passed</span>
+  <div class="card">
+    <table>
+      <tr><th>Suite</th><th>Result</th></tr>
+      <tr><td>Monolith Service</td><td class="ok">PASS</td></tr>
+      <tr><td>Movies Microservice</td><td class="ok">PASS</td></tr>
+      <tr><td>Events Microservice</td><td class="ok">PASS</td></tr>
+      <tr><td>Proxy Service</td><td class="ok">PASS</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <p>requests: 22 · failed requests: 0 · assertions: 42 · failed assertions: 0</p>
+    <p>duration: ~3.5s</p>
+  </div>
+</body>
+</html>
