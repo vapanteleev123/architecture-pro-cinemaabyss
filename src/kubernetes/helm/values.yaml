@@ -5,7 +5,7 @@ global:
 
 # Image pull secrets
 imagePullSecrets:
-  dockerconfigjson: eyJhdXRocyI6eyJnaGNyLmlvIjp7ImF1dGgiOiJkbUZ3WVc1MFpXeGxaWFl4TWpNNloybDBhSFZpWDNCaGRGOXdiR0ZqWldodmJHUmxjZz09In19fQ==
+  dockerconfigjson: eyJhdXRocyI6eyJnaGNyLmlvIjp7ImF1dGgiOiJkbUZ3WVc1MFpXeGxaWFl4TWpNNlVrVlFURUZEUlY5WFNWUklYMUpGUVVSZlVFRkRTMEZIUlZOZlVFRlUifX19
 
 # Database configuration
 database:

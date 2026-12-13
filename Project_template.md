@@ -305,9 +305,12 @@ cat .docker/config.json | base64
 
 ### Решение задания 3
 
-**CI/CD:** добавлен [`.github/workflows/docker-build-push.yml`](.github/workflows/docker-build-push.yml) — сборка/push образов monolith, movies, events, proxy в GHCR и job `api-tests` (docker compose + Newman). Триггер на ветки `cinema`/`main`/`master`.
+**CI/CD:** добавлен [`.github/workflows/docker-build-push.yml`](.github/workflows/docker-build-push.yml) — сборка/push образов monolith, movies, events, proxy в GHCR, попытка сделать пакеты public и job `api-tests` (docker compose + Newman). Триггер на ветки `cinema`/`main`/`master`.
 
-**Kubernetes:** заполнены `proxy-service.yaml`, `events-service.yaml`, `ingress.yaml` (`/` → proxy, `/api/events` → events), в ConfigMap добавлены `EVENTS_SERVICE_URL` и `KAFKA_BROKERS`. Образы: `ghcr.io/vapanteleev123/architecture-pro-cinemaabyss/...`.
+**GHCR / imagePullSecret:** образы `ghcr.io/vapanteleev123/architecture-pro-cinemaabyss/...`. После зелёной сборки пакеты лучше вручную поставить Public (Settings пакета на GitHub). Для `dockerconfigsecret` создать classic PAT только с `read:packages` и выполнить:
+`.\scripts\gen-dockerconfig.ps1 -Username vapanteleev123 -Token <PAT>`.
+
+**Kubernetes:** заполнены `proxy-service.yaml`, `events-service.yaml`, `ingress.yaml` (`/` → proxy, `/api/events` → events), в ConfigMap добавлены `EVENTS_SERVICE_URL` и `KAFKA_BROKERS`.
 
 Скриншот `/api/movies` через Ingress: ![k8s movies](docs/screenshots/k8s-api-movies.png)
 

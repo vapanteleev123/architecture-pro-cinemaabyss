@@ -5,9 +5,11 @@ on:
     branches: [main, master, cinema]
     paths:
       - "src/**"
+      - "docs/**"
       - "docker-compose.yml"
       - "tests/postman/**"
       - ".github/workflows/docker-build-push.yml"
+      - "Project_template.md"
   pull_request:
     branches: [main, master]
   release:
@@ -81,6 +83,24 @@ jobs:
           tags: |
             ${{ env.REGISTRY }}/${{ steps.meta.outputs.owner_lc }}/${{ steps.meta.outputs.repo_lc }}/proxy-service:latest
             ${{ env.REGISTRY }}/${{ steps.meta.outputs.owner_lc }}/${{ steps.meta.outputs.repo_lc }}/proxy-service:${{ steps.meta.outputs.sha_tag }}
+
+      - name: Make GHCR packages public
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          OWNER="${{ steps.meta.outputs.owner_lc }}"
+          REPO="${{ steps.meta.outputs.repo_lc }}"
+          for PKG in monolith movies-service events-service proxy-service; do
+            NAME="${REPO}%2F${PKG}"
+            echo "Setting visibility public for ${REPO}/${PKG}"
+            curl -sS -X PUT \
+              -H "Authorization: Bearer ${GH_TOKEN}" \
+              -H "Accept: application/vnd.github+json" \
+              -H "X-GitHub-Api-Version: 2022-11-28" \
+              "https://api.github.com/user/packages/container/${NAME}/visibility" \
+              -d '{"visibility":"public"}' || true
+          done
 
   api-tests:
     runs-on: ubuntu-latest

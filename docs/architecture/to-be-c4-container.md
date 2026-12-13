@@ -68,4 +68,4 @@ UpdateLayoutConfig($c4ShapeInRow="3", $c4BoundaryInRow="1")
 - PlantUML (C4-PlantUML): [to-be-c4-container.puml](./to-be-c4-container.puml)
 - diagrams.net: [to-be-c4-container.drawio](./to-be-c4-container.drawio)
 
-Открыть `.drawio` можно в [diagrams.net](https://app.diagrams.net/) или в VS Code / Cursor с расширением Draw.io Integration.
+Открыть `.drawio` можно в [diagrams.net](https://app.diagrams.net/) или в VS Code с расширением Draw.io Integration.
