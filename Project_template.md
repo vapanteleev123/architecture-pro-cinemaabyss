@@ -307,8 +307,16 @@ cat .docker/config.json | base64
 
 **CI/CD:** добавлен [`.github/workflows/docker-build-push.yml`](.github/workflows/docker-build-push.yml) — сборка/push образов monolith, movies, events, proxy в GHCR, попытка сделать пакеты public и job `api-tests` (docker compose + Newman). Триггер на ветки `cinema`/`main`/`master`.
 
-**GHCR / imagePullSecret:** образы `ghcr.io/vapanteleev123/architecture-pro-cinemaabyss/...`. После зелёной сборки пакеты лучше вручную поставить Public (Settings пакета на GitHub). Для `dockerconfigsecret` создать classic PAT только с `read:packages` и выполнить:
-`.\scripts\gen-dockerconfig.ps1 -Username vapanteleev123 -Token <PAT>`.
+**GHCR / imagePullSecret:** образы `ghcr.io/vapanteleev123/architecture-pro-cinemaabyss/...`.
+
+Чтобы CI мог пушить в GHCR (если `GITHUB_TOKEN` даёт `write_package denied`):
+1. Создать classic PAT: https://github.com/settings/tokens/new — scopes **`write:packages`** и **`read:packages`** (без `repo`, если репозиторий публичный).
+2. Добавить secret репозитория **`GHCR_TOKEN`** = этот PAT (Settings → Secrets and variables → Actions).
+3. Перезапустить workflow **Build, Push and Test**.
+4. В каждом пакете на GHCR выставить Visibility = **Public**.
+5. Тем же PAT (или отдельным только `read:packages`) обновить секреты манифестов:
+   `.\scripts\gen-dockerconfig.ps1 -Username vapanteleev123 -Token <PAT>`
+   затем закоммитить обновлённые `dockerconfigsecret.yaml` / `helm/values.yaml`.
 
 **Kubernetes:** заполнены `proxy-service.yaml`, `events-service.yaml`, `ingress.yaml` (`/` → proxy, `/api/events` → events), в ConfigMap добавлены `EVENTS_SERVICE_URL` и `KAFKA_BROKERS`.
 

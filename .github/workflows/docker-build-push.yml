@@ -39,7 +39,8 @@ jobs:
         with:
           registry: ${{ env.REGISTRY }}
           username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
+          # Prefer PAT with write:packages (repo secret GHCR_TOKEN). Fallback to GITHUB_TOKEN.
+          password: ${{ secrets.GHCR_TOKEN != '' && secrets.GHCR_TOKEN || secrets.GITHUB_TOKEN }}
 
       - name: Extract metadata (tags, labels)
         id: meta
@@ -53,6 +54,7 @@ jobs:
         with:
           context: ./src/monolith
           push: ${{ github.event_name != 'pull_request' }}
+          provenance: false
           tags: |
             ${{ env.REGISTRY }}/${{ steps.meta.outputs.owner_lc }}/${{ steps.meta.outputs.repo_lc }}/monolith:latest
             ${{ env.REGISTRY }}/${{ steps.meta.outputs.owner_lc }}/${{ steps.meta.outputs.repo_lc }}/monolith:${{ steps.meta.outputs.sha_tag }}
@@ -62,6 +64,7 @@ jobs:
         with:
           context: ./src/microservices/movies
           push: ${{ github.event_name != 'pull_request' }}
+          provenance: false
           tags: |
             ${{ env.REGISTRY }}/${{ steps.meta.outputs.owner_lc }}/${{ steps.meta.outputs.repo_lc }}/movies-service:latest
             ${{ env.REGISTRY }}/${{ steps.meta.outputs.owner_lc }}/${{ steps.meta.outputs.repo_lc }}/movies-service:${{ steps.meta.outputs.sha_tag }}
@@ -71,6 +74,7 @@ jobs:
         with:
           context: ./src/microservices/events
           push: ${{ github.event_name != 'pull_request' }}
+          provenance: false
           tags: |
             ${{ env.REGISTRY }}/${{ steps.meta.outputs.owner_lc }}/${{ steps.meta.outputs.repo_lc }}/events-service:latest
             ${{ env.REGISTRY }}/${{ steps.meta.outputs.owner_lc }}/${{ steps.meta.outputs.repo_lc }}/events-service:${{ steps.meta.outputs.sha_tag }}
@@ -80,6 +84,7 @@ jobs:
         with:
           context: ./src/microservices/proxy
           push: ${{ github.event_name != 'pull_request' }}
+          provenance: false
           tags: |
             ${{ env.REGISTRY }}/${{ steps.meta.outputs.owner_lc }}/${{ steps.meta.outputs.repo_lc }}/proxy-service:latest
             ${{ env.REGISTRY }}/${{ steps.meta.outputs.owner_lc }}/${{ steps.meta.outputs.repo_lc }}/proxy-service:${{ steps.meta.outputs.sha_tag }}
