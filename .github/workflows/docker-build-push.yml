@@ -122,19 +122,32 @@ jobs:
           docker compose build
           docker compose up -d
           echo "Waiting for services..."
-          for i in $(seq 1 60); do
-            if curl -sf http://localhost:8000/health >/dev/null \
-              && curl -sf http://localhost:8082/api/events/health >/dev/null \
-              && curl -sf http://localhost:8081/api/movies/health >/dev/null \
-              && curl -sf http://localhost:8080/health >/dev/null; then
+          for i in $(seq 1 90); do
+            ok=true
+            for url in \
+              http://localhost:8080/health \
+              http://localhost:8081/api/movies/health \
+              http://localhost:8082/api/events/health \
+              http://localhost:8000/health; do
+              if ! curl -sf "$url" >/dev/null; then
+                ok=false
+                break
+              fi
+            done
+            if [ "$ok" = true ]; then
               echo "Services are up"
+              docker compose ps
               exit 0
+            fi
+            if [ $((i % 6)) -eq 0 ]; then
+              echo "Still waiting ($i/90)..."
+              docker compose ps || true
             fi
             sleep 5
           done
           echo "Services failed to become ready"
           docker compose ps
-          docker compose logs --tail=100
+          docker compose logs --tail=150
           exit 1
 
       - name: Setup Node.js
