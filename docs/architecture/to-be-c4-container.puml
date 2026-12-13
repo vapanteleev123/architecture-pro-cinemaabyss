@@ -1,0 +1,35 @@
+@startuml to-be-c4-container
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+
+title Container diagram — Кинобездна To-Be
+
+Person(user, "Пользователь", "Ноутбуки, смарт ТВ, мобильные устройства")
+
+System_Boundary(kb, "Система «Кинобездна»") {
+    Container(gateway, "API Gateway (Proxy)", "Go", "Единая точка вызова.\nStrangler Fig: маршрутизация\nи процентная миграция трафика")
+    Container(movies, "Movies Service", "Go", "Домен метаданных фильмов:\nкаталог, жанры, рейтинги")
+    Container(monolith, "Monolith", "Go", "Пользователи, платежи,\nподписки, скидки\n(пока не выделены)")
+    Container(events, "Events Service", "Go", "Producer/Consumer\nдоменных событий")
+    ContainerDb(postgres, "PostgreSQL", "RDBMS", "Хранение данных\nмонолита и микросервисов")
+    ContainerQueue(kafka, "Apache Kafka", "Message broker", "Асинхронная интеграция\nсервисов")
+}
+
+System_Ext(pay, "Платёжная система", "Внешний провайдер оплаты")
+System_Ext(rec, "Рекомендательная система", "Подборки контента (RabbitMQ)")
+System_Ext(ott, "Онлайн-кинотеатры", "Внешние источники контента")
+System_Ext(s3, "Object Storage (S3)", "Хранение медиафайлов")
+
+Rel(user, gateway, "HTTPS / REST API")
+Rel(gateway, movies, "HTTP", "/api/movies")
+Rel(gateway, monolith, "HTTP", "users, payments, subscriptions")
+Rel(gateway, events, "HTTP", "/api/events")
+Rel(movies, postgres, "SQL")
+Rel(monolith, postgres, "SQL")
+Rel(events, kafka, "Produce / Consume")
+Rel(monolith, pay, "Синхронные вызовы оплаты")
+Rel(monolith, rec, "События / запросы рекомендаций")
+Rel(monolith, ott, "Интеграция контента")
+Rel(monolith, s3, "Чтение/запись медиа")
+
+SHOW_LEGEND()
+@enduml

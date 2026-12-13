@@ -1,0 +1,132 @@
+name: Build, Push and Test
+
+on:
+  push:
+    branches: [main, master, cinema]
+    paths:
+      - "src/**"
+      - "docker-compose.yml"
+      - "tests/postman/**"
+      - ".github/workflows/docker-build-push.yml"
+  pull_request:
+    branches: [main, master]
+  release:
+    types: [published]
+  workflow_dispatch:
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_PREFIX: ghcr.io/${{ github.repository }}
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v2
+
+      - name: Log in to the Container registry
+        uses: docker/login-action@v2
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract metadata (tags, labels)
+        id: meta
+        run: |
+          echo "sha_tag=${GITHUB_SHA::7}" >> $GITHUB_OUTPUT
+          echo "owner_lc=$(echo '${{ github.repository_owner }}' | tr '[:upper:]' '[:lower:]')" >> $GITHUB_OUTPUT
+          echo "repo_lc=$(echo '${{ github.event.repository.name }}' | tr '[:upper:]' '[:lower:]')" >> $GITHUB_OUTPUT
+
+      - name: Build and push monolith
+        uses: docker/build-push-action@v4
+        with:
+          context: ./src/monolith
+          push: ${{ github.event_name != 'pull_request' }}
+          tags: |
+            ${{ env.REGISTRY }}/${{ steps.meta.outputs.owner_lc }}/${{ steps.meta.outputs.repo_lc }}/monolith:latest
+            ${{ env.REGISTRY }}/${{ steps.meta.outputs.owner_lc }}/${{ steps.meta.outputs.repo_lc }}/monolith:${{ steps.meta.outputs.sha_tag }}
+
+      - name: Build and push movies-service
+        uses: docker/build-push-action@v4
+        with:
+          context: ./src/microservices/movies
+          push: ${{ github.event_name != 'pull_request' }}
+          tags: |
+            ${{ env.REGISTRY }}/${{ steps.meta.outputs.owner_lc }}/${{ steps.meta.outputs.repo_lc }}/movies-service:latest
+            ${{ env.REGISTRY }}/${{ steps.meta.outputs.owner_lc }}/${{ steps.meta.outputs.repo_lc }}/movies-service:${{ steps.meta.outputs.sha_tag }}
+
+      - name: Build and push events-service
+        uses: docker/build-push-action@v4
+        with:
+          context: ./src/microservices/events
+          push: ${{ github.event_name != 'pull_request' }}
+          tags: |
+            ${{ env.REGISTRY }}/${{ steps.meta.outputs.owner_lc }}/${{ steps.meta.outputs.repo_lc }}/events-service:latest
+            ${{ env.REGISTRY }}/${{ steps.meta.outputs.owner_lc }}/${{ steps.meta.outputs.repo_lc }}/events-service:${{ steps.meta.outputs.sha_tag }}
+
+      - name: Build and push proxy-service
+        uses: docker/build-push-action@v4
+        with:
+          context: ./src/microservices/proxy
+          push: ${{ github.event_name != 'pull_request' }}
+          tags: |
+            ${{ env.REGISTRY }}/${{ steps.meta.outputs.owner_lc }}/${{ steps.meta.outputs.repo_lc }}/proxy-service:latest
+            ${{ env.REGISTRY }}/${{ steps.meta.outputs.owner_lc }}/${{ steps.meta.outputs.repo_lc }}/proxy-service:${{ steps.meta.outputs.sha_tag }}
+
+  api-tests:
+    runs-on: ubuntu-latest
+    needs: build-and-push
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Set up Docker Compose
+        run: docker compose version
+
+      - name: Build and start stack
+        run: |
+          docker compose build
+          docker compose up -d
+          echo "Waiting for services..."
+          for i in $(seq 1 60); do
+            if curl -sf http://localhost:8000/health >/dev/null \
+              && curl -sf http://localhost:8082/api/events/health >/dev/null \
+              && curl -sf http://localhost:8081/api/movies/health >/dev/null \
+              && curl -sf http://localhost:8080/health >/dev/null; then
+              echo "Services are up"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "Services failed to become ready"
+          docker compose ps
+          docker compose logs --tail=100
+          exit 1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: "18"
+
+      - name: Run Postman / Newman tests
+        working-directory: tests/postman
+        run: |
+          npm ci || npm install
+          npm run test:local
+
+      - name: Dump logs on failure
+        if: failure()
+        run: docker compose logs --tail=200
+
+      - name: Tear down
+        if: always()
+        run: docker compose down -v

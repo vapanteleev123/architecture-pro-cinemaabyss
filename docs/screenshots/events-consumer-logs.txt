@@ -1,0 +1,39 @@
+﻿docker : time="2026-12-13T04:23:28+03:00" level=warning 
+msg="N:\\architecture_course_yandex\\sprint2\\architecture-pro-cinemaabyss\\docker-compose.yml: the attribute 
+`version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+At C:\Users\ПК\AppData\Local\Temp\ps-script-fcae39f1-a49c-44a9-95e0-0d8d66dd262e.ps1:657 char:552
++ ... oding utf8; docker compose logs --tail=30 events-service 2>&1 | Out-F ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (time="2026-12-1...tial confusion":String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+cinemaabyss-events-service  |     "payment_id": 4,
+cinemaabyss-events-service  |     "user_id": 4,
+cinemaabyss-events-service  |     "amount": 9.99,
+cinemaabyss-events-service  |     "status": "completed",
+cinemaabyss-events-service  |     "timestamp": "2026-12-13T01:23:13.702Z",
+cinemaabyss-events-service  |     "method_type": "credit_card"
+cinemaabyss-events-service  | }
+cinemaabyss-events-service  | 2026/12/13 01:23:25 produced event to movie-events partition=0 offset=0
+cinemaabyss-events-service  | 2026/12/13 01:23:25 consumed from movie-events partition=0 offset=2 value={
+cinemaabyss-events-service  |     "movie_id": 9,
+cinemaabyss-events-service  |     "title": "Test Movie Event",
+cinemaabyss-events-service  |     "action": "viewed",
+cinemaabyss-events-service  |     "user_id": 5
+cinemaabyss-events-service  | }
+cinemaabyss-events-service  | 2026/12/13 01:23:26 produced event to user-events partition=0 offset=0
+cinemaabyss-events-service  | 2026/12/13 01:23:26 consumed from user-events partition=0 offset=2 value={
+cinemaabyss-events-service  |     "user_id": 5,
+cinemaabyss-events-service  |     "username": "testuser",
+cinemaabyss-events-service  |     "action": "logged_in",
+cinemaabyss-events-service  |     "timestamp": "2026-12-13T01:23:25.943Z"
+cinemaabyss-events-service  | }
+cinemaabyss-events-service  | 2026/12/13 01:23:27 produced event to payment-events partition=0 offset=0
+cinemaabyss-events-service  | 2026/12/13 01:23:27 consumed from payment-events partition=0 offset=1 value={
+cinemaabyss-events-service  |     "payment_id": 5,
+cinemaabyss-events-service  |     "user_id": 5,
+cinemaabyss-events-service  |     "amount": 9.99,
+cinemaabyss-events-service  |     "status": "completed",
+cinemaabyss-events-service  |     "timestamp": "2026-12-13T01:23:26.964Z",
+cinemaabyss-events-service  |     "method_type": "credit_card"
+cinemaabyss-events-service  | }

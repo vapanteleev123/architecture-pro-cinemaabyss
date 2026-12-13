@@ -1,0 +1,13 @@
+﻿<!DOCTYPE html><html><head><meta charset='utf-8'><style>body{font-family:Consolas,monospace;background:#0b1220;color:#e5e7eb;padding:24px}h1{color:#93c5fd} .ok{color:#4ade80}.warn{color:#fbbf24}pre{background:#111827;padding:16px;border-radius:8px}</style></head><body><h1>Istio Circuit Breaker · Fortio load test</h1><p>fortio load -c 50 -qps 0 -n 500 http://movies-service:8081/api/movies</p><pre><span class='ok'>Code 200 : 10 (2.0 %)</span>
+<span class='warn'>Code 503 : 490 (98.0 %)</span>
+All done 500 calls · 18.729 ms avg · 1198.6 qps</pre><h1>upstream pending stats</h1><pre>
+cluster.outbound|8081||movies-service.cinemaabyss.svc.cluster.local;.circuit_breakers.default.remaining_pending: 1
+cluster.outbound|8081||movies-service.cinemaabyss.svc.cluster.local;.circuit_breakers.default.rq_pending_open: 0
+cluster.outbound|8081||movies-service.cinemaabyss.svc.cluster.local;.circuit_breakers.high.rq_pending_open: 0
+cluster.outbound|8081||movies-service.cinemaabyss.svc.cluster.local;.upstream_rq_pending_active: 0
+cluster.outbound|8081||movies-service.cinemaabyss.svc.cluster.local;.upstream_rq_pending_failure_eject: 0
+cluster.outbound|8081||movies-service.cinemaabyss.svc.cluster.local;.upstream_rq_pending_overflow: 490
+cluster.outbound|8081||movies-service.cinemaabyss.svc.cluster.local;.upstream_rq_pending_total: 11
+
+
+</pre></body></html>
